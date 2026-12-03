@@ -1,0 +1,19 @@
+--- 2026-12-03 09:31:49 E4-03 independent read-back of the contracts (Python REST calls, not Ansible)
+Tenant NEL-C615136B: EPG relations held by APIC
+  Corporate    consumes  web-to-prod
+  Corporate    provides  mgmt-access
+  DevTest      provides  mgmt-access
+  Engineering  consumes  web-to-prod
+  Engineering  provides  mgmt-access
+  InfraMgmt    consumes  mgmt-access
+  Production   provides  mgmt-access
+  Production   provides  web-to-prod
+Relations: 8
+Traffic the contracts allow (consumer -> provider):
+  Corporate -> Production (web-to-prod)
+  Engineering -> Production (web-to-prod)
+  InfraMgmt -> Corporate (mgmt-access)
+  InfraMgmt -> DevTest (mgmt-access)
+  InfraMgmt -> Engineering (mgmt-access)
+  InfraMgmt -> Production (mgmt-access)
+DevTest <-> Production allowed: NO (isolated)

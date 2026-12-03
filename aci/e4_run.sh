@@ -4,6 +4,9 @@
 # back with a separate Python check (not via Ansible), and tests a wrong password.
 # The tenant is left in place so you can screenshot it in the APIC web page; remove it afterwards:
 #     bash aci/e4_run.sh cleanup
+# 'bash aci/e4_run.sh rerun' runs the playbook again after the port-22 fix (expect changed=0).
+# 'bash aci/e4_run.sh why' shows the module's own before/after comparison for the tcp-22 and tcp-443 entries.
+# 'bash aci/e4_run.sh diag' reads the filter entries as APIC stores them and runs the playbook a third time.
 # Only our own tenant (description "COM615 Northstar PoC") is ever changed or deleted.
 # Usage, from the project root with the venv active:   bash aci/e4_run.sh
 set -uo pipefail
@@ -41,6 +44,12 @@ d = s.get(f"https://{h}/api/node/mo/uni/tn-{t}.json", timeout=30).json().get("im
 state = "ABSENT" if not d else ("OURS" if d[0]["fvTenant"]["attributes"].get("descr") == "COM615 Northstar PoC" else "OTHER")
 if mode == "check":
     print(state); sys.exit()
+if mode == "entries":
+    q = f"https://{h}/api/node/mo/uni/tn-{t}.json?query-target=subtree&target-subtree-class=vzEntry"
+    for obj in s.get(q, timeout=30).json().get("imdata", []):
+        a = obj["vzEntry"]["attributes"]
+        print(f"  {a['dn'].split('/flt-')[1]:<18} prot={a['prot']:<4} dFromPort={a['dFromPort']:<6} dToPort={a['dToPort']}")
+    sys.exit()
 if mode == "delete":
     if state != "OURS":
         print(f"Not deleting {t}: state is {state}"); sys.exit(1)
@@ -68,6 +77,24 @@ link = [x for x in pairs if {x[0], x[1]} == {"DevTest", "Production"}]
 print("DevTest <-> Production allowed:", "YES" if link else "NO (isolated)")
 EOF
 }
+
+if [ "${1:-}" = "diag" ]; then
+  { stamp "E4-04 diagnosis: the filter entries exactly as APIC stores them"; apic entries
+    stamp "E4-04 run 3 (does the tcp-22 entry report changed again?)"; time ansible-playbook aci/nel_tenant.yml; } 2>&1 | tee "$EV/E4-04_diag-run3.txt"
+  exit
+fi
+
+if [ "${1:-}" = "rerun" ]; then
+  { stamp "E4-07 run 4 after the fix (port 22 written as ssh; expect changed=0)"; time ansible-playbook aci/nel_tenant.yml
+    stamp "E4-07 filter entries as APIC stores them after run 4"; apic entries; } 2>&1 | tee "$EV/E4-07_run4-after-fix.txt"
+  exit
+fi
+
+if [ "${1:-}" = "why" ]; then
+  { stamp "E4-04b diagnosis: the module's own comparison for tcp-22 (changes every run) and tcp-443 (does not)"
+    ANSIBLE_DEPRECATION_WARNINGS=False ansible-playbook aci/diag_tcp22.yml; } 2>&1 | tee "$EV/E4-04b_why-tcp22.txt"
+  exit
+fi
 
 if [ "${1:-}" = "cleanup" ]; then
   { stamp "E4-06 cleanup: remove our tenant $TENANT"; apic delete; } 2>&1 | tee "$EV/E4-06_cleanup.txt"

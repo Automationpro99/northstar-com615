@@ -1,0 +1,24 @@
+--- 2026-12-03 09:31:50 E4-05 negative: wrong password
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+PLAY [DC-01 / DC-02 build the NEL data-centre policy on APIC] ******************
+
+TASK [Tenant] ******************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: The `ansible.module_utils.six` module is deprecated. This feature will be removed from ansible-core version 2.24. Use the Python standard library equivalent instead.
+[ERROR]: Task failed: Module failed: Authentication failed: 401 User credential is incorrect - FAILED local authentication
+Origin: /Users/student/com615/northstar-com615/aci/nel_tenant.yml:35:7
+
+33       - {epg: Production,  contract: mgmt-access, type: provider}
+34   tasks:
+35     - name: Tenant
+         ^ column 7
+
+fatal: [localhost]: FAILED! => {"changed": false, "error": {"code": "401", "text": "User credential is incorrect - FAILED local authentication"}, "msg": "Authentication failed: 401 User credential is incorrect - FAILED local authentication"}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

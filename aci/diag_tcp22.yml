@@ -1,0 +1,39 @@
+# E4 diagnosis: why does the tcp-22 filter entry report "changed" on every run while tcp-443 does not?
+# Re-applies both entries exactly as nel_tenant.yml does, with output_level: info so the module shows
+# what APIC held before (previous), what it wanted (proposed) and what it actually sent.
+- name: E4 diagnosis - compare the tcp-22 and tcp-443 filter entries
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Re-apply each entry and keep the module's own comparison
+      cisco.aci.aci_filter_entry:
+        host: "{{ lookup('env', 'APIC_HOST') }}"
+        username: "{{ lookup('env', 'APIC_USER') }}"
+        password: "{{ lookup('env', 'APIC_PASS') }}"
+        validate_certs: false
+        output_level: info
+        tenant: "NEL-{{ lookup('env', 'MY_INITIALS') }}"
+        filter: "{{ item.filter }}"
+        entry: "{{ item.entry }}"
+        ether_type: ip
+        ip_protocol: tcp
+        dst_port: "{{ item.port }}"
+        state: present
+      loop:
+        - {filter: mgmt,  entry: tcp-22,  port: 22}
+        - {filter: https, entry: tcp-443, port: 443}
+      loop_control:
+        label: "{{ item.entry }}"
+      register: r
+    - name: Previous / proposed / sent for each entry
+      ansible.builtin.debug:
+        msg:
+          entry: "{{ item.item.entry }}"
+          changed: "{{ item.changed }}"
+          previous: "{{ item.previous | default('n/a') }}"
+          proposed: "{{ item.proposed | default('n/a') }}"
+          sent: "{{ item.sent | default('n/a') }}"
+      loop: "{{ r.results }}"
+      loop_control:
+        label: "{{ item.item.entry }}"

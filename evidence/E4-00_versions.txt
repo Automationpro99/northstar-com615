@@ -1,0 +1,3 @@
+ansible [core 2.22.0]
+cisco.aci                                3.0.0  
+Tenant: NEL-C615136B

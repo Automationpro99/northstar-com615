@@ -17,7 +17,10 @@
       - {name: InfraMgmt,   gw: 10.20.50.1, mask: 24}
     filters:
       - {filter: https, entry: tcp-443, proto: tcp, port: 443}
-      - {filter: mgmt,  entry: tcp-22,  proto: tcp, port: 22}
+      # Port 22 is written as "ssh": APIC stores 22 under that name, and cisco.aci 3.0.0 sends "22" unchanged,
+      # so with 22 the entry reported changed on every run (evidence/E4-04b). 443 is already translated to
+      # "https" by the module, and 161 has no name in APIC, so both stay as numbers.
+      - {filter: mgmt,  entry: tcp-22,  proto: tcp, port: ssh}
       - {filter: mgmt,  entry: udp-161, proto: udp, port: 161}
     contracts:
       - {contract: web-to-prod, subject: https, filter: https}

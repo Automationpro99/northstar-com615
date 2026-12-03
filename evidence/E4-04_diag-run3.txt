@@ -1,0 +1,100 @@
+--- 2026-12-03 09:34:16 E4-04 diagnosis: the filter entries exactly as APIC stores them
+  https/e-tcp-443    prot=tcp  dFromPort=https  dToPort=https
+  mgmt/e-tcp-22      prot=tcp  dFromPort=ssh    dToPort=ssh
+  mgmt/e-udp-161     prot=udp  dFromPort=161    dToPort=161
+--- 2026-12-03 09:34:19 E4-04 run 3 (does the tcp-22 entry report changed again?)
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+PLAY [DC-01 / DC-02 build the NEL data-centre policy on APIC] ******************
+
+TASK [Tenant] ******************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: The `ansible.module_utils.six` module is deprecated. This feature will be removed from ansible-core version 2.24. Use the Python standard library equivalent instead.
+ok: [localhost]
+
+TASK [VRF (contracts enforced, so no contract means no traffic)] ***************
+ok: [localhost]
+
+TASK [One bridge domain per environment] ***************************************
+ok: [localhost] => (item={'name': 'Corporate', 'gw': '10.20.10.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Engineering', 'gw': '10.20.20.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'DevTest', 'gw': '10.20.30.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Production', 'gw': '10.20.40.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'InfraMgmt', 'gw': '10.20.50.1', 'mask': 24})
+
+TASK [Gateway subnet per bridge domain] ****************************************
+ok: [localhost] => (item={'name': 'Corporate', 'gw': '10.20.10.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Engineering', 'gw': '10.20.20.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'DevTest', 'gw': '10.20.30.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Production', 'gw': '10.20.40.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'InfraMgmt', 'gw': '10.20.50.1', 'mask': 24})
+
+TASK [Application profile] *****************************************************
+ok: [localhost]
+
+TASK [One EPG per environment] *************************************************
+ok: [localhost] => (item={'name': 'Corporate', 'gw': '10.20.10.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Engineering', 'gw': '10.20.20.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'DevTest', 'gw': '10.20.30.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'Production', 'gw': '10.20.40.1', 'mask': 24})
+ok: [localhost] => (item={'name': 'InfraMgmt', 'gw': '10.20.50.1', 'mask': 24})
+
+TASK [Filters] *****************************************************************
+ok: [localhost] => (item=https)
+ok: [localhost] => (item=mgmt)
+
+TASK [Filter entries (allowed ports)] ******************************************
+ok: [localhost] => (item={'filter': 'https', 'entry': 'tcp-443', 'proto': 'tcp', 'port': 443})
+changed: [localhost] => (item={'filter': 'mgmt', 'entry': 'tcp-22', 'proto': 'tcp', 'port': 22})
+ok: [localhost] => (item={'filter': 'mgmt', 'entry': 'udp-161', 'proto': 'udp', 'port': 161})
+
+TASK [Contracts] ***************************************************************
+ok: [localhost] => (item={'contract': 'web-to-prod', 'subject': 'https', 'filter': 'https'})
+ok: [localhost] => (item={'contract': 'mgmt-access', 'subject': 'mgmt', 'filter': 'mgmt'})
+
+TASK [Contract subjects] *******************************************************
+ok: [localhost] => (item={'contract': 'web-to-prod', 'subject': 'https', 'filter': 'https'})
+ok: [localhost] => (item={'contract': 'mgmt-access', 'subject': 'mgmt', 'filter': 'mgmt'})
+
+TASK [Attach filters to subjects] **********************************************
+ok: [localhost] => (item={'contract': 'web-to-prod', 'subject': 'https', 'filter': 'https'})
+ok: [localhost] => (item={'contract': 'mgmt-access', 'subject': 'mgmt', 'filter': 'mgmt'})
+
+TASK [Bind EPGs to contracts as provider or consumer] **************************
+ok: [localhost] => (item={'epg': 'Production', 'contract': 'web-to-prod', 'type': 'provider'})
+ok: [localhost] => (item={'epg': 'Corporate', 'contract': 'web-to-prod', 'type': 'consumer'})
+ok: [localhost] => (item={'epg': 'Engineering', 'contract': 'web-to-prod', 'type': 'consumer'})
+ok: [localhost] => (item={'epg': 'InfraMgmt', 'contract': 'mgmt-access', 'type': 'consumer'})
+ok: [localhost] => (item={'epg': 'Corporate', 'contract': 'mgmt-access', 'type': 'provider'})
+ok: [localhost] => (item={'epg': 'Engineering', 'contract': 'mgmt-access', 'type': 'provider'})
+ok: [localhost] => (item={'epg': 'DevTest', 'contract': 'mgmt-access', 'type': 'provider'})
+ok: [localhost] => (item={'epg': 'Production', 'contract': 'mgmt-access', 'type': 'provider'})
+
+TASK [Read back every provider/consumer relation (verification, read-only)] ****
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+ok: [localhost]
+
+TASK [Show the relations APIC now holds] ***************************************
+ok: [localhost] => {
+    "msg": [
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Corporate/rsprov-mgmt-access",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Engineering/rsprov-mgmt-access",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-DevTest/rsprov-mgmt-access",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Production/rsprov-web-to-prod",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Production/rsprov-mgmt-access",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Corporate/rscons-web-to-prod",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-Engineering/rscons-web-to-prod",
+        "uni/tn-NEL-C615136B/ap-nel-dc/epg-InfraMgmt/rscons-mgmt-access"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=14   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+real	1m24.191s
+user	0m14.150s
+sys	0m5.271s

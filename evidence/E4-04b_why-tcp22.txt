@@ -1,0 +1,118 @@
+--- 2026-12-03 09:37:17 E4-04b diagnosis: the module's own comparison for tcp-22 (changes every run) and tcp-443 (does not)
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+PLAY [E4 diagnosis - compare the tcp-22 and tcp-443 filter entries] ************
+
+TASK [Re-apply each entry and keep the module's own comparison] ****************
+changed: [localhost] => (item=tcp-22)
+ok: [localhost] => (item=tcp-443)
+
+TASK [Previous / proposed / sent for each entry] *******************************
+ok: [localhost] => (item=tcp-22) => {
+    "msg": {
+        "changed": true,
+        "entry": "tcp-22",
+        "previous": [
+            {
+                "vzEntry": {
+                    "attributes": {
+                        "annotation": "orchestrator:ansible",
+                        "applyToFrag": "no",
+                        "arpOpc": "unspecified",
+                        "dFromPort": "ssh",
+                        "dToPort": "ssh",
+                        "descr": "",
+                        "dn": "uni/tn-NEL-C615136B/flt-mgmt/e-tcp-22",
+                        "etherT": "ip",
+                        "icmpv4T": "unspecified",
+                        "icmpv6T": "unspecified",
+                        "matchDscp": "unspecified",
+                        "name": "tcp-22",
+                        "nameAlias": "",
+                        "prot": "tcp",
+                        "sFromPort": "unspecified",
+                        "sToPort": "unspecified",
+                        "stateful": "no",
+                        "tcpRules": "",
+                        "userdom": ":all:"
+                    }
+                }
+            }
+        ],
+        "proposed": {
+            "vzEntry": {
+                "attributes": {
+                    "annotation": "orchestrator:ansible",
+                    "dFromPort": "22",
+                    "dToPort": "22",
+                    "dn": "uni/tn-NEL-C615136B/flt-mgmt/e-tcp-22",
+                    "etherT": "ip",
+                    "name": "tcp-22",
+                    "prot": "tcp",
+                    "tcpRules": ""
+                }
+            }
+        },
+        "sent": {
+            "vzEntry": {
+                "attributes": {
+                    "dFromPort": "22",
+                    "dToPort": "22"
+                }
+            }
+        }
+    }
+}
+ok: [localhost] => (item=tcp-443) => {
+    "msg": {
+        "changed": false,
+        "entry": "tcp-443",
+        "previous": [
+            {
+                "vzEntry": {
+                    "attributes": {
+                        "annotation": "orchestrator:ansible",
+                        "applyToFrag": "no",
+                        "arpOpc": "unspecified",
+                        "dFromPort": "https",
+                        "dToPort": "https",
+                        "descr": "",
+                        "dn": "uni/tn-NEL-C615136B/flt-https/e-tcp-443",
+                        "etherT": "ip",
+                        "icmpv4T": "unspecified",
+                        "icmpv6T": "unspecified",
+                        "matchDscp": "unspecified",
+                        "name": "tcp-443",
+                        "nameAlias": "",
+                        "prot": "tcp",
+                        "sFromPort": "unspecified",
+                        "sToPort": "unspecified",
+                        "stateful": "no",
+                        "tcpRules": "",
+                        "userdom": ":all:"
+                    }
+                }
+            }
+        ],
+        "proposed": {
+            "vzEntry": {
+                "attributes": {
+                    "annotation": "orchestrator:ansible",
+                    "dFromPort": "https",
+                    "dToPort": "https",
+                    "dn": "uni/tn-NEL-C615136B/flt-https/e-tcp-443",
+                    "etherT": "ip",
+                    "name": "tcp-443",
+                    "prot": "tcp",
+                    "tcpRules": ""
+                }
+            }
+        },
+        "sent": {}
+    }
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,2 @@
+--- 2026-12-03 09:47:55 E4-06 cleanup: remove our tenant NEL-C615136B
+Not deleting NEL-C615136B: state is ABSENT
