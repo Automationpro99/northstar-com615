@@ -1,0 +1,7 @@
+test,run,fault_at,alarm_s,email_s,alarm_to_email_s,to,subject_or_note
+notify,1,2026-12-03 12:32:51,51,70,18,noc@nel.example,Notice #1: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01.
+notify,2,2026-12-03 12:37:12,2,10,8,noc@nel.example,Notice #2: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01.
+notify,3,2026-12-03 12:40:43,59,78,18,noc@nel.example,Notice #3: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01.
+notify-negative,1,2026-12-03 12:42:50,24,,,,1 notice(s) arrived after the mail server came back; error logged
+notify,1,2026-12-03 12:46:29,14,32,18,noc@nel.example,Notice #5: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01.
+notify-negative,1,2026-12-03 12:48:31,43,,,,1 notice(s) arrived after the mail server came back; error logged

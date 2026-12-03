@@ -31,6 +31,14 @@ setting copied from example1), restarts Horizon, then repeats the timed service 
 bash e1_fast_poll.sh            # undo: bash e1_fast_poll.sh --undo
 python -u e1_outage_test.py service --runs 3 | tee ../evidence/E1-14_fast-poll-runs.txt
 ```
+E-mail notification test (E1-T8, E1-N3): a local test mail server (Mailpit, `mail` in docker-compose.yml) receives
+OpenNMS's notices; nothing leaves the lab. The set-up turns notifications on and points OpenNMS's mail settings at it:
+```bash
+bash e1_notify_setup.sh                 # undo: bash e1_notify_setup.sh --undo
+# then give the admin user an e-mail address in the web UI (Configure Users > admin > Modify)
+python -u e1_notify_test.py --runs 3 | tee ../evidence/E1-16_notify-runs.txt
+python -u e1_notify_test.py --negative | tee ../evidence/E1-17_notify-negative.txt
+```
 Syslog (E1-09):
 ```bash
 docker exec nel-srv01 logger -n 10.99.0.10 -P 10514 -d -t nel-poc "MON-04 test: disk warning on nel-srv01"

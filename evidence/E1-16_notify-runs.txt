@@ -1,0 +1,28 @@
+Login OK.
+
+Run 1: fault injected at 12:32:51 (nel-web01 web service stopped)
+  ALARM   at 12:33:43 -> 51 s after the fault
+  E-MAIL  at 12:34:01 -> 70 s after the fault, to noc@nel.example: "Notice #1: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01."
+  Restored; alarm cleared at 12:34:11
+  Next run in 3 min...
+
+Run 2: fault injected at 12:37:12 (nel-web01 web service stopped)
+  ALARM   at 12:37:14 -> 2 s after the fault
+  E-MAIL  at 12:37:22 -> 10 s after the fault, to noc@nel.example: "Notice #2: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01."
+  Restored; alarm cleared at 12:37:43
+  Next run in 3 min...
+
+Run 3: fault injected at 12:40:43 (nel-web01 web service stopped)
+  ALARM   at 12:41:43 -> 59 s after the fault
+  E-MAIL  at 12:42:01 -> 78 s after the fault, to noc@nel.example: "Notice #3: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01."
+  Restored; alarm cleared at 12:42:13
+
+Alarm after [51, 2, 59] s (mean 37 s); e-mail after [70, 10, 78] s (mean 53 s). Saved to evidence/E1-notify-results.csv
+Login OK.
+
+Run 1: fault injected at 12:46:29 (nel-web01 web service stopped)
+  ALARM   at 12:46:44 -> 14 s after the fault
+  E-MAIL  at 12:47:02 -> 32 s after the fault, to noc@nel.example: "Notice #5: HTTP down on nel-web01.nel-monitoring_nelnet (10.99.0.21) on node nel-web01."
+  Restored; alarm cleared at 12:47:14
+
+Alarm after [14] s (mean 14 s); e-mail after [32] s (mean 32 s). Saved to evidence/E1-notify-results.csv

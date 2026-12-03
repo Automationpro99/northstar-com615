@@ -1,0 +1,22 @@
+Login OK.
+
+Negative run: mail server nel-mail stopped, fault injected at 12:42:50
+  ALARM at 12:43:15 -> 24 s: monitoring still works without mail
+  Waiting 2 min for OpenNMS to try to send the notice...
+  Last mail errors in notifd.log:
+    javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+    org.opennms.javamail.JavaMailerException: Java Mailer messaging exception: javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+    Caused by: javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+  Web service restored and mail server restarted; checking for late delivery for 90 s...
+  Result: 1 notice(s) arrived after the mail server came back.
+Login OK.
+
+Negative run: mail server nel-mail stopped, fault injected at 12:48:31
+  ALARM at 12:49:14 -> 43 s: monitoring still works without mail
+  Waiting 2 min for OpenNMS to try to send the notice...
+  Last mail errors in notifd.log:
+    javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+    org.opennms.javamail.JavaMailerException: Java Mailer messaging exception: javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+    Caused by: javax.mail.MessagingException: Could not connect to SMTP host: 10.99.0.25, port: 1025 (java.net.NoRouteToHostException: No route to host)
+  Web service restored and mail server restarted; checking for late delivery for 90 s...
+  Result: 1 notice(s) arrived after the mail server came back.

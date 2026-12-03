@@ -76,3 +76,14 @@ services:
     networks:
       nelnet:
         ipv4_address: 10.99.0.22
+
+  # E1 notification test: a local test mail server (Mailpit). OpenNMS sends to it over SMTP on 10.99.0.25:1025;
+  # its inbox and API are at http://localhost:8025. Nothing leaves the lab network.
+  mail:
+    image: axllent/mailpit:latest
+    container_name: nel-mail
+    ports:
+      - "8025:8025/tcp"
+    networks:
+      nelnet:
+        ipv4_address: 10.99.0.25
