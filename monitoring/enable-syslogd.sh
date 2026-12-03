@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # E1: turns on OpenNMS Syslogd (off by default), restarts Horizon and checks it stayed on.
+# RESULT 3 Dec 2026: the edit is overwritten when the container starts (E1-12). Superseded by
+# CORE_SERVICE_SYSLOGD_ENABLED in docker-compose.yml. Kept as a record of the failed first attempt.
 # Run from anywhere:  bash monitoring/enable-syslogd.sh   (or  bash enable-syslogd.sh  inside monitoring/)
 set -uo pipefail
 cd "$(dirname "$0")"

@@ -3,3 +3,9 @@ after:  <service enabled="true">
 --- after restart, Syslogd entry in the live config:
   <service enabled="true"><name>OpenNMS:Name=KarafStartupMonitor</name></service>
   <service enabled="false"><name>OpenNMS:Name=Syslogd</name></service>
+--- fix: CORE_SERVICE_SYSLOGD_ENABLED="true" in docker-compose.yml, horizon recreated
+  <service enabled="true"><name>OpenNMS:Name=Syslogd</name></service>
+--- UDP 10514 listening (hex 2912):
+NOT listening
+--- re-check 07:12:42, horizon Up About a minute:
+/proc/net/udp6: 3740: 00000000000000000000000000000000:2912 00000000000000000000000000000000:0000 07 00000000:00000000 00:00000000 00000000 10001        0 91672 2 000000004b647b5a 0

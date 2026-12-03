@@ -44,6 +44,9 @@ services:
       OPENNMS_DBNAME: opennms
       OPENNMS_DBUSER: opennms
       OPENNMS_DBPASS: ${ONMS_DB_PASS}
+      # The container rebuilds service-configuration.xml from env vars at every start,
+      # so Syslogd must be switched on here, not by editing the XML (see evidence/E1-12).
+      CORE_SERVICE_SYSLOGD_ENABLED: "true"
     volumes:
       - data-opennms:/opennms-data
       - data-config:/opt/opennms/etc
