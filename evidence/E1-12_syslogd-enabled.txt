@@ -1,0 +1,5 @@
+before: <service enabled="false"> 
+after:  <service enabled="true">
+--- after restart, Syslogd entry in the live config:
+  <service enabled="true"><name>OpenNMS:Name=KarafStartupMonitor</name></service>
+  <service enabled="false"><name>OpenNMS:Name=Syslogd</name></service>

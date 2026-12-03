@@ -1,0 +1,5 @@
+NAME        IMAGE                    COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+database    postgres:15              "docker-entrypoint.s…"   database    46 seconds ago   Up 45 seconds (healthy)   5432/tcp
+horizon     opennms/horizon:35.0.4   "/entrypoint.sh -s"      horizon     45 seconds ago   Up 34 seconds             0.0.0.0:8980->8980/tcp, [::]:8980->8980/tcp
+nel-srv01   nel-snmp-agent           "snmpd -f -Lo"           nel-srv01   3 seconds ago    Up 2 seconds              
+nel-web01   python:3.12-slim         "sh -c 'mkdir -p /sr…"   nel-web01   46 seconds ago   Up 45 seconds             

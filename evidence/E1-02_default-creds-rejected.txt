@@ -1,0 +1,4 @@
+Default admin/admin:
+401
+New password:
+200

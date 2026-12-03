@@ -1,0 +1,2 @@
+docker history --no-trunc nel-snmp-agent | grep -c 'SNMP_AUTH='
+3
