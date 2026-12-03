@@ -4,11 +4,13 @@ Fill Actual / Result / Figure as you go. Expected results come from the requirem
 
 | Test | Date and time | Requirement | Steps | Expected | Actual | Result | Figure |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| E1-T1..T3 | | MON-01, MON-05 | `e1_outage_test.py service --runs 3` | nodeLostService alarm without a user report; auto-clear on recovery | see evidence/E1-results.csv | | 4, 5 |
+| E1-T1..T3 | 3 Dec 2026, 07:24-08:04 | MON-01, MON-02, MON-05 | `e1_outage_test.py service --runs 3` | nodeLostService alarm without a user report; auto-clear on recovery | Alarm raised with no user report after 248, 182 and 176 s (mean 202 s; all inside the 300 s poll interval). Cleared 300, 30 and 15 s after restore (run 1 restored after the outage passed 5 min, so the 30 s downtime polling had dropped back to 300 s). Repeat faults reduced into one alarm (id 2). Acknowledged by admin 07:32:18. Evidence: E1-results.csv, E1-05, E1-05a, E1-05b, E1-06, E1-07 | Pass | 4, 5 |
 | E1-T4 | | MON-01 | `e1_outage_test.py node` | nodeDown then nodeUp | | | |
 | E1-T5 | | MON-04 | logger to UDP 10514 | Syslog event on nel-srv01 | | | |
 | E1-T6 | | MON-03 | CPU load on nel-srv01 | Spike on SNMPv3 performance graph | | | 6 |
-| E1-N1 | | SEC-01, MON-03 | snmpwalk wrong key; snmpwalk v2c | Authentication failure; timeout | | | |
+| E1-N1 | 3 Dec 2026, 07:23 | SEC-01, MON-03 | snmpwalk wrong key; snmpwalk v2c | Authentication failure; timeout | Correct SNMPv3 user and keys returned the system group (E1-03a); wrong key: "Authentication failure" (E1-03b); v2c 'public': "Timeout: No Response" (E1-03c) | Pass | |
+| E1-N2 | 3 Dec 2026, 07:03 | SEC-01 | REST call with admin/admin after the password change | 401 | admin/admin 401; new password 200 (E1-02) | Pass | |
+| E1-F1 | 3 Dec 2026, 07:05-07:12 | MON-04 | Enable Syslogd by editing service-configuration.xml (vendor method), restart | Syslogd enabled after restart | Edit overwritten at container start: enabled="false" again (E1-12). Cause: image rebuilds the file from CORE_SERVICE_* variables. Fix: CORE_SERVICE_SYSLOGD_ENABLED in docker-compose.yml; UDP 10514 listening, Syslogd started 07:12:05 (E1-12) | Fail, then fixed | |
 | E2-T1 | | CFG-01 | NETCONF caps + get-schema; RESTCONF GET | Capabilities listed; 200 JSON | | | |
 | E2-T2 | | CFG-02 | PUT twice; CLI check | 201 then 204; CLI matches | | | 7 |
 | E2-T3 | | CFG-02 | NETCONF edit-config | Description changed; session listed | | | |
