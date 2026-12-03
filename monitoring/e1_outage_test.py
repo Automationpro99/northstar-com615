@@ -2,7 +2,7 @@
 """E1 timed outage tests (MON-01, MON-02, MON-05). Run from monitoring/ with the venv active.
 
   python e1_outage_test.py service --runs 3   # stop HTTP on nel-web01; time the alarm and the clear
-  python e1_outage_test.py node               # pause nel-srv01; time nodeDown and nodeUp
+  python e1_outage_test.py node               # disconnect nel-srv01 from the network; time nodeDown and nodeUp
 
 Asks for your OpenNMS admin password (nothing shows as you type) unless ONMS_PASS already holds the right one.
 Every run is appended to ../evidence/E1-results.csv. Timings are accurate to about +/-5 s (the check interval).
@@ -22,8 +22,12 @@ TESTS = {
                 "break": ["docker", "exec", "nel-web01", "sh", "-c", "kill $(cat /tmp/web.pid)"],
                 "fix": ["docker", "exec", "-d", "nel-web01", "sh", "-c",
                         "python3 -m http.server 80 --directory /srv & echo $! > /tmp/web.pid; wait"]},
+    # Node test: unplug nel-srv01 from the network (like pulling its cable).
+    # First attempt (3 Dec, 08:05) used "docker pause": it froze snmpd but the kernel still answered
+    # ping, so ICMP stayed up and OpenNMS correctly reported only an SNMP service loss, never nodeDown.
     "node": {"label": "nel-srv01", "down": "nodeDown", "up": "nodeUp",
-             "break": ["docker", "pause", "nel-srv01"], "fix": ["docker", "unpause", "nel-srv01"]},
+             "break": ["docker", "network", "disconnect", "nel-monitoring_nelnet", "nel-srv01"],
+             "fix": ["docker", "network", "connect", "--ip", "10.99.0.22", "nel-monitoring_nelnet", "nel-srv01"]},
 }
 
 def now():
