@@ -1,6 +1,12 @@
 # E3 - Ansible configuration management (Tested)
 
-Run everything from inside `ansible/` with the venv active.
+Run everything from inside `ansible/` with the venv active. Two scripts do it all and save the evidence:
+```bash
+bash e3_linux.sh      # Linux half: two Ubuntu containers
+bash e3_network.sh    # network half: shared Cat9k sandbox (asks for the sandbox login, stores it only in Ansible Vault)
+```
+On the shared sandbox the banner and syslog tasks are skipped (SHARED_LAB=true) because they would change what every
+other user sees; backups stay out of Git because they contain password hashes. The steps the scripts run:
 
 ## Linux half (runs on the Mac)
 ```bash

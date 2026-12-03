@@ -1,22 +1,36 @@
 - name: AUT-02 apply the NEL standard config to IOS XE devices
   hosts: iosxe
   gather_facts: false
+  vars:
+    loop_id: "{{ lookup('env', 'LOOP_ID') | default('77', true) }}"
+    # The PoC switch is Cisco's shared sandbox: device-wide settings (banner, syslog host) would change
+    # what every other user sees, so they are skipped there. On NEL's own devices set SHARED_LAB=false.
+    shared_lab: "{{ lookup('env', 'SHARED_LAB') | default('true', true) | bool }}"
   tasks:
-    - name: Login banner
+    - name: Standard description on the test loopback
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "Loopback{{ loop_id }}"
+            description: "NEL standard - managed by Ansible"
+            enabled: true
+        state: merged
+    - name: Standard address on the test loopback
+      cisco.ios.ios_l3_interfaces:
+        config:
+          - name: "Loopback{{ loop_id }}"
+            ipv4:
+              - address: "10.{{ loop_id }}.0.1/24"
+        state: merged
+    - name: Login banner (NEL devices only)
       cisco.ios.ios_banner:
         banner: login
         text: "Authorised Northstar Engineering staff only. Activity is logged."
         state: present
-    - name: Standard description on the test loopback
-      cisco.ios.ios_interfaces:
-        config:
-          - name: "Loopback{{ lookup('env', 'LOOP_ID') | default('77', true) }}"
-            description: "NEL standard - managed by Ansible"
-            enabled: true
-        state: merged
-    - name: Send syslog to the NMS (OpenNMS address in management VLAN 30)
+      when: not shared_lab
+    - name: Send syslog to the NMS (OpenNMS address in management VLAN 30; NEL devices only)
       cisco.ios.ios_logging_global:
         config:
           hosts:
             - hostname: 172.16.30.10
         state: merged
+      when: not shared_lab

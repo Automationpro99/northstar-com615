@@ -1,0 +1,20 @@
+--- 2026-12-03 08:58:26 E3-L0 preview (--check --diff)
+
+PLAY [AUT-02 apply the NEL standard config to Linux servers] *******************
+
+TASK [Baseline packages] *******************************************************
+[ERROR]: Task failed: Module failed: No package matching 'chrony' is available
+Origin: /Users/student/com615/northstar-com615/ansible/playbooks/linux_standard.yml:6:7
+
+4   gather_facts: false
+5   tasks:
+6     - name: Baseline packages
+        ^ column 7
+
+fatal: [nel-srv12]: FAILED! => {"changed": false, "msg": "No package matching 'chrony' is available"}
+fatal: [nel-srv11]: FAILED! => {"changed": false, "msg": "No package matching 'chrony' is available"}
+
+PLAY RECAP *********************************************************************
+nel-srv11                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+nel-srv12                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

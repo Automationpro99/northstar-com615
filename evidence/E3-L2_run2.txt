@@ -1,0 +1,32 @@
+--- 2026-12-03 09:00:50 E3-L2 run 2 (expect changed=0)
+
+PLAY [AUT-02 apply the NEL standard config to Linux servers] *******************
+
+TASK [Baseline packages] *******************************************************
+ok: [nel-srv12]
+ok: [nel-srv11]
+
+TASK [NEL admin group] *********************************************************
+ok: [nel-srv12]
+ok: [nel-srv11]
+
+TASK [Message of the day] ******************************************************
+ok: [nel-srv12]
+ok: [nel-srv11]
+
+TASK [Forward logs to the NMS] *************************************************
+ok: [nel-srv11]
+ok: [nel-srv12]
+
+TASK [No root login over SSH] **************************************************
+ok: [nel-srv11]
+ok: [nel-srv12]
+
+PLAY RECAP *********************************************************************
+nel-srv11                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+nel-srv12                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+real	0m5.416s
+user	0m1.094s
+sys	0m0.728s

@@ -1,0 +1,7 @@
+@all:
+  |--@ungrouped:
+  |--@iosxe:
+  |  |--nel-rtr01
+  |--@linux:
+  |  |--nel-srv11
+  |  |--nel-srv12

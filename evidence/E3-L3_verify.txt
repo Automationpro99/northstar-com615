@@ -1,0 +1,17 @@
+--- 2026-12-03 09:00:56 E3-L3 independent check inside each server (not via Ansible)
+## nel-srv11
+Northstar Engineering - authorised use only. Managed by Ansible.
+PermitRootLogin no
+neladmins:x:1002:
+*.* @172.16.30.10:10514
+chrony 4.5-1ubuntu4.2
+rsyslog 8.2312.0-3ubuntu9.6
+snmpd 5.9.4+dfsg-1.1ubuntu3.3
+## nel-srv12
+Northstar Engineering - authorised use only. Managed by Ansible.
+PermitRootLogin no
+neladmins:x:1002:
+*.* @172.16.30.10:10514
+chrony 4.5-1ubuntu4.2
+rsyslog 8.2312.0-3ubuntu9.6
+snmpd 5.9.4+dfsg-1.1ubuntu3.3

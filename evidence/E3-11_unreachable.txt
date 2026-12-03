@@ -1,0 +1,32 @@
+--- 2026-12-03 09:00:56 E3-11 negative: nel-srv12 stopped
+
+PLAY [AUT-02 apply the NEL standard config to Linux servers] *******************
+
+TASK [Baseline packages] *******************************************************
+[ERROR]: Task failed: Failed to connect to the host via ssh: ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Origin: /Users/student/com615/northstar-com615/ansible/playbooks/linux_standard.yml:6:7
+
+4   gather_facts: false
+5   tasks:
+6     - name: Baseline packages
+        ^ column 7
+
+fatal: [nel-srv12]: UNREACHABLE! => {"changed": false, "msg": "Task failed: Failed to connect to the host via ssh: ssh: connect to host 127.0.0.1 port 2222: Connection refused", "unreachable": true}
+ok: [nel-srv11]
+
+TASK [NEL admin group] *********************************************************
+ok: [nel-srv11]
+
+TASK [Message of the day] ******************************************************
+ok: [nel-srv11]
+
+TASK [Forward logs to the NMS] *************************************************
+ok: [nel-srv11]
+
+TASK [No root login over SSH] **************************************************
+ok: [nel-srv11]
+
+PLAY RECAP *********************************************************************
+nel-srv11                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+nel-srv12                  : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+

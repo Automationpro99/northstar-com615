@@ -1,0 +1,156 @@
+--- 2026-12-03 09:00:26 E3-L0 preview (--check --diff)
+
+PLAY [AUT-02 apply the NEL standard config to Linux servers] *******************
+
+TASK [Baseline packages] *******************************************************
+The following additional packages will be installed:
+  bsdutils cron cron-daemon-common dbus dbus-bin dbus-daemon
+  dbus-session-bus-common dbus-system-bus-common dmsetup
+  gir1.2-girepository-2.0 gir1.2-glib-2.0 iproute2 libargon2-1 libatm1t64
+  libblkid1 libbpf1 libcap2-bin libcryptsetup12 libdbus-1-3 libdevmapper1.02.1
+  libelf1t64 libestr0 libfastjson4 libfdisk1 libgdbm-compat4t64 libgdbm6t64
+  libgirepository-1.0-1 libglib2.0-0t64 libglib2.0-data libicu74 libjson-c5
+  libkmod2 libmnl0 libmount1 libpam-cap libpci3 libperl5.38t64 libpopt0
+  libsensors-config libsensors5 libsmartcols1 libsnmp-base libsnmp40t64
+  libsystemd-shared libuuid1 libxml2 libxtables12 logrotate mount
+  networkd-dispatcher pci.ids perl perl-modules-5.38 python3-dbus python3-gi
+  shared-mime-info systemd systemd-dev systemd-resolved tzdata-legacy
+  util-linux xdg-user-dirs
+Suggested packages:
+  dnsutils anacron checksecurity supercat default-mta | mail-transport-agent
+  default-dbus-session-bus | dbus-session-bus iproute2-doc gdbm-l10n
+  low-memory-monitor cryptsetup-bin lm-sensors snmp-mibs-downloader bsd-mailx
+  | mailx nfs-common iw | wireless-tools perl-doc libterm-readline-gnu-perl
+  | libterm-readline-perl-perl make libtap-harness-archive-perl
+  python-dbus-doc rsyslog-mysql | rsyslog-pgsql rsyslog-mongodb rsyslog-doc
+  rsyslog-openssl | rsyslog-gnutls rsyslog-gssapi rsyslog-relp apparmor
+  snmptrapd systemd-container systemd-homed systemd-userdbd systemd-boot
+  libip4tc2 libqrencode4 libtss2-esys-3.0.2-0 libtss2-mu-4.0.1-0 libtss2-rc0
+  libtss2-tcti-device0 polkitd dosfstools kbd util-linux-extra
+  util-linux-locales
+Recommended packages:
+  bsdextrautils uuid-runtime
+The following NEW packages will be installed:
+  chrony cron cron-daemon-common dbus dbus-bin dbus-daemon
+  dbus-session-bus-common dbus-system-bus-common dmsetup
+  gir1.2-girepository-2.0 gir1.2-glib-2.0 iproute2 libargon2-1 libatm1t64
+  libbpf1 libcap2-bin libcryptsetup12 libdbus-1-3 libdevmapper1.02.1
+  libelf1t64 libestr0 libfastjson4 libfdisk1 libgdbm-compat4t64 libgdbm6t64
+  libgirepository-1.0-1 libglib2.0-0t64 libglib2.0-data libicu74 libjson-c5
+  libkmod2 libmnl0 libpam-cap libpci3 libperl5.38t64 libpopt0
+  libsensors-config libsensors5 libsnmp-base libsnmp40t64 libsystemd-shared
+  libxml2 libxtables12 logrotate networkd-dispatcher pci.ids perl
+  perl-modules-5.38 python3-dbus python3-gi rsyslog shared-mime-info snmpd
+  systemd systemd-dev systemd-resolved tzdata-legacy xdg-user-dirs
+The following packages will be upgraded:
+  bsdutils libblkid1 libmount1 libsmartcols1 libuuid1 mount util-linux
+7 upgraded, 58 newly installed, 0 to remove and 1 not upgraded.
+changed: [nel-srv11]
+The following additional packages will be installed:
+  bsdutils cron cron-daemon-common dbus dbus-bin dbus-daemon
+  dbus-session-bus-common dbus-system-bus-common dmsetup
+  gir1.2-girepository-2.0 gir1.2-glib-2.0 iproute2 libargon2-1 libatm1t64
+  libblkid1 libbpf1 libcap2-bin libcryptsetup12 libdbus-1-3 libdevmapper1.02.1
+  libelf1t64 libestr0 libfastjson4 libfdisk1 libgdbm-compat4t64 libgdbm6t64
+  libgirepository-1.0-1 libglib2.0-0t64 libglib2.0-data libicu74 libjson-c5
+  libkmod2 libmnl0 libmount1 libpam-cap libpci3 libperl5.38t64 libpopt0
+  libsensors-config libsensors5 libsmartcols1 libsnmp-base libsnmp40t64
+  libsystemd-shared libuuid1 libxml2 libxtables12 logrotate mount
+  networkd-dispatcher pci.ids perl perl-modules-5.38 python3-dbus python3-gi
+  shared-mime-info systemd systemd-dev systemd-resolved tzdata-legacy
+  util-linux xdg-user-dirs
+Suggested packages:
+  dnsutils anacron checksecurity supercat default-mta | mail-transport-agent
+  default-dbus-session-bus | dbus-session-bus iproute2-doc gdbm-l10n
+  low-memory-monitor cryptsetup-bin lm-sensors snmp-mibs-downloader bsd-mailx
+  | mailx nfs-common iw | wireless-tools perl-doc libterm-readline-gnu-perl
+  | libterm-readline-perl-perl make libtap-harness-archive-perl
+  python-dbus-doc rsyslog-mysql | rsyslog-pgsql rsyslog-mongodb rsyslog-doc
+  rsyslog-openssl | rsyslog-gnutls rsyslog-gssapi rsyslog-relp apparmor
+  snmptrapd systemd-container systemd-homed systemd-userdbd systemd-boot
+  libip4tc2 libqrencode4 libtss2-esys-3.0.2-0 libtss2-mu-4.0.1-0 libtss2-rc0
+  libtss2-tcti-device0 polkitd dosfstools kbd util-linux-extra
+  util-linux-locales
+Recommended packages:
+  bsdextrautils uuid-runtime
+The following NEW packages will be installed:
+  chrony cron cron-daemon-common dbus dbus-bin dbus-daemon
+  dbus-session-bus-common dbus-system-bus-common dmsetup
+  gir1.2-girepository-2.0 gir1.2-glib-2.0 iproute2 libargon2-1 libatm1t64
+  libbpf1 libcap2-bin libcryptsetup12 libdbus-1-3 libdevmapper1.02.1
+  libelf1t64 libestr0 libfastjson4 libfdisk1 libgdbm-compat4t64 libgdbm6t64
+  libgirepository-1.0-1 libglib2.0-0t64 libglib2.0-data libicu74 libjson-c5
+  libkmod2 libmnl0 libpam-cap libpci3 libperl5.38t64 libpopt0
+  libsensors-config libsensors5 libsnmp-base libsnmp40t64 libsystemd-shared
+  libxml2 libxtables12 logrotate networkd-dispatcher pci.ids perl
+  perl-modules-5.38 python3-dbus python3-gi rsyslog shared-mime-info snmpd
+  systemd systemd-dev systemd-resolved tzdata-legacy xdg-user-dirs
+The following packages will be upgraded:
+  bsdutils libblkid1 libmount1 libsmartcols1 libuuid1 mount util-linux
+7 upgraded, 58 newly installed, 0 to remove and 1 not upgraded.
+changed: [nel-srv12]
+
+TASK [NEL admin group] *********************************************************
+changed: [nel-srv12]
+changed: [nel-srv11]
+
+TASK [Message of the day] ******************************************************
+--- before
++++ after: /etc/motd
+@@ -0,0 +1 @@
++Northstar Engineering - authorised use only. Managed by Ansible.
+
+changed: [nel-srv12]
+--- before
++++ after: /etc/motd
+@@ -0,0 +1 @@
++Northstar Engineering - authorised use only. Managed by Ansible.
+
+changed: [nel-srv11]
+
+TASK [Forward logs to the NMS] *************************************************
+--- before
++++ after: /etc/rsyslog.d/90-nel-forward.conf
+@@ -0,0 +1 @@
++*.* @172.16.30.10:10514
+
+changed: [nel-srv11]
+--- before
++++ after: /etc/rsyslog.d/90-nel-forward.conf
+@@ -0,0 +1 @@
++*.* @172.16.30.10:10514
+
+changed: [nel-srv12]
+
+TASK [No root login over SSH] **************************************************
+--- before: /etc/ssh/sshd_config (content)
++++ after: /etc/ssh/sshd_config (content)
+@@ -39,7 +39,7 @@
+ # Authentication:
+ 
+ #LoginGraceTime 2m
+-#PermitRootLogin prohibit-password
++PermitRootLogin no
+ #StrictModes yes
+ #MaxAuthTries 6
+ #MaxSessions 10
+
+changed: [nel-srv11]
+--- before: /etc/ssh/sshd_config (content)
++++ after: /etc/ssh/sshd_config (content)
+@@ -39,7 +39,7 @@
+ # Authentication:
+ 
+ #LoginGraceTime 2m
+-#PermitRootLogin prohibit-password
++PermitRootLogin no
+ #StrictModes yes
+ #MaxAuthTries 6
+ #MaxSessions 10
+
+changed: [nel-srv12]
+
+PLAY RECAP *********************************************************************
+nel-srv11                  : ok=5    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+nel-srv12                  : ok=5    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -5,3 +5,5 @@ __pycache__/
 *.yang
 inventory.csv
 ansible/linux-target/*.pub
+# Device backups contain password hashes: keep them out of Git (a production repo would be private and access-controlled)
+ansible/backups/*.cfg
