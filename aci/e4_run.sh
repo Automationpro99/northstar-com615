@@ -97,7 +97,7 @@ if [ "${1:-}" = "why" ]; then
 fi
 
 if [ "${1:-}" = "cleanup" ]; then
-  { stamp "E4-06 cleanup: remove our tenant $TENANT"; apic delete; } 2>&1 | tee "$EV/E4-06_cleanup.txt"
+  { stamp "E4-06 cleanup: remove our tenant $TENANT"; apic delete; } 2>&1 | tee -a "$EV/E4-06_cleanup.txt"
   exit
 fi
 

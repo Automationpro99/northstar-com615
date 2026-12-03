@@ -1,2 +1,5 @@
+--- 2026-12-03 09:47:39 E4-06 cleanup: remove our tenant NEL-C615136B
+DELETE NEL-C615136B: HTTP 200; tenant now ABSENT
 --- 2026-12-03 09:47:55 E4-06 cleanup: remove our tenant NEL-C615136B
 Not deleting NEL-C615136B: state is ABSENT
+(The script was run twice; the second run overwrote this file, so both outputs were copied back in from the terminal.)

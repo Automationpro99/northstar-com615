@@ -1,0 +1,2 @@
+--- 2026-12-03 09:53:06 E5-02 negative: unknown username (expect the login to be refused and nothing else sent)
+Login refused: POST HTTP 200 (161 bytes back); token request HTTP 200 (text/html;charset=UTF-8, 10810 bytes). Nothing else was sent.

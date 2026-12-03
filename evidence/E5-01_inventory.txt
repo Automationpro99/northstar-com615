@@ -1,0 +1,30 @@
+--- 2026-12-03 09:50:58 E5-01 inventory from SD-WAN Manager (read-only)
+Logged in to https://sandbox-sdwan-2.cisco.com in 3.52 s
+
+7 devices returned by one API call (GET /dataservice/device) in 0.20 s
+
+host-name             role        model                   site    reachability  version
+Validator01           vbond       vedge-cloud             100     reachable     20.18.2.1
+Edge1                 vedge       vedge-C8000V            1       reachable     17.18.01a.0.182
+Edge2                 vedge       vedge-C8000V            2       reachable     17.18.01a.0.182
+Edge3                 vedge       vedge-C8000V            3       reachable     17.18.01a.0.182
+Edge4                 vedge       vedge-C8000V            4       reachable     17.18.01a.0.182
+Manager01             vmanage     vmanage                 100     reachable     20.18.2.1
+Controller01          vsmart      vsmart                  100     reachable     20.18.2.1
+
+By role: {'vmanage': 1, 'vsmart': 1, 'vbond': 1, 'vedge': 4}
+By reachability: {'reachable': 7}
+Software versions: {'20.18.2.1': 3, '17.18.01a.0.182': 4}
+
+OMP and BFD counters (GET /dataservice/device/counters): HTTP 200
+  Manager01             OMP up/down -/-   BFD up/down -/-
+  Validator01           OMP up/down -/-   BFD up/down -/-
+  Controller01          OMP up/down 4/0   BFD up/down -/-
+  Edge3                 OMP up/down 1/0   BFD up/down 6/0
+  Edge4                 OMP up/down 1/0   BFD up/down 6/0
+  Edge1                 OMP up/down 1/0   BFD up/down 6/0
+  Edge2                 OMP up/down 1/0   BFD up/down 6/0
+  Totals: {'ompPeersUp': 8, 'ompPeersDown': 0, 'bfdSessionsUp': 24, 'bfdSessionsDown': 0}
+
+Full device list saved to evidence/E5-01_devices.json
+Logged out.
