@@ -1,0 +1,2 @@
+POST /rest/requisitions -> HTTP 202
+PUT  /rest/requisitions/NEL-PoC/import -> HTTP 202

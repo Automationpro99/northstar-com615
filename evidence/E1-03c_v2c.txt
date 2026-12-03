@@ -1,0 +1,2 @@
+Created directory: /var/lib/snmp/cert_indexes
+Timeout: No Response from 10.99.0.22

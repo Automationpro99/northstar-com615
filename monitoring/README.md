@@ -7,29 +7,21 @@ set -a && source .env && set +a
 docker compose up -d --build
 docker compose ps | tee ../evidence/E1-01_compose.txt     # screenshot too: E1-01
 ```
-Open http://localhost:8980/opennms, sign in admin/admin, change the password when prompted (screenshot E1-02).
-Then in the web UI: Configure SNMP by IP (10.99.0.22, v3, user nelmon, authPriv, SHA + AES, passphrases from .env),
-and a requisition NEL-PoC with nel-web01 (10.99.0.21: ICMP, HTTP) and nel-srv01 (10.99.0.22: ICMP, SNMP). Synchronize.
+Open http://localhost:8980/opennms, sign in admin/admin, change the password when prompted (E1-02 is the curl check: admin/admin 401, new password 200).
 
-Enable syslog (off by default):
-```bash
-docker cp horizon:/opt/opennms/etc/service-configuration.xml .
-# edit: in the block containing OpenNMS:Name=Syslogd, make its <service> line <service enabled="true">
-docker cp service-configuration.xml horizon:/opt/opennms/etc/service-configuration.xml
-docker restart horizon
-```
+Syslog: the container rebuilds service-configuration.xml from environment variables at every start, so editing the XML
+does not survive a restart (first attempt, evidence/E1-12). Syslogd is switched on by CORE_SERVICE_SYSLOGD_ENABLED: "true"
+in docker-compose.yml; E1-12 also shows UDP 10514 listening after the fix.
 
-SNMPv3 tests (E1-03):
+SNMPv3 checks (E1-03) and OpenNMS set-up through the REST API (E1-04): SNMPv3 credentials for 10.99.0.22 and the
+requisition in requisition-NEL-PoC.xml, then import and wait for both nodes:
 ```bash
-NET=nel-monitoring_nelnet
-docker run --rm --network $NET nel-snmp-agent snmpwalk -v3 -l authPriv -u nelmon -a SHA -A "$SNMP_AUTH" -x AES -X "$SNMP_PRIV" 10.99.0.22 1.3.6.1.2.1.1 | tee ../evidence/E1-03a_v3-ok.txt
-docker run --rm --network $NET nel-snmp-agent snmpwalk -v3 -l authPriv -u nelmon -a SHA -A wrongpassword -x AES -X "$SNMP_PRIV" 10.99.0.22 1.3.6.1.2.1.1 2>&1 | tee ../evidence/E1-03b_v3-wrongkey.txt
-docker run --rm --network $NET nel-snmp-agent snmpwalk -v2c -c public -t 2 -r 1 10.99.0.22 1.3.6.1.2.1.1 2>&1 | tee ../evidence/E1-03c_v2c.txt
+bash e1_setup.sh     # asks for your OpenNMS admin password (nothing shows as you type)
 ```
 
 Timed outage tests (they prompt you when to screenshot):
 ```bash
-export ONMS_PASS='your-new-admin-password'
+# both ask for your OpenNMS admin password (nothing shows as you type)
 python e1_outage_test.py service --runs 3     # T1-T3, about 30 min
 python e1_outage_test.py node                 # T4
 ```

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- E1 inventory as code: the two PoC servers OpenNMS must monitor. No secrets in this file. -->
+<model-import xmlns="http://xmlns.opennms.org/xsd/config/model-import" foreign-source="NEL-PoC">
+  <node foreign-id="nel-web01" node-label="nel-web01">
+    <interface ip-addr="10.99.0.21" snmp-primary="N">
+      <monitored-service service-name="ICMP"/>
+      <monitored-service service-name="HTTP"/>
+    </interface>
+  </node>
+  <node foreign-id="nel-srv01" node-label="nel-srv01">
+    <interface ip-addr="10.99.0.22" snmp-primary="P">
+      <monitored-service service-name="ICMP"/>
+      <monitored-service service-name="SNMP"/>
+    </interface>
+  </node>
+</model-import>

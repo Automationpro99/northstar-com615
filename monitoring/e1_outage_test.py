@@ -4,10 +4,10 @@
   python e1_outage_test.py service --runs 3   # stop HTTP on nel-web01; time the alarm and the clear
   python e1_outage_test.py node               # pause nel-srv01; time nodeDown and nodeUp
 
-Needs ONMS_PASS (your new OpenNMS admin password) set in the terminal.
+Asks for your OpenNMS admin password (nothing shows as you type) unless ONMS_PASS already holds the right one.
 Every run is appended to ../evidence/E1-results.csv. Timings are accurate to about +/-5 s (the check interval).
 """
-import argparse, csv, json, os, subprocess, sys, time
+import argparse, csv, getpass, json, os, subprocess, sys, time
 from datetime import datetime
 import requests
 
@@ -37,6 +37,22 @@ def alarms():
     r.raise_for_status()
     data = r.json()
     return data.get("alarm", []) if isinstance(data, dict) else data
+
+def login():
+    """Check the admin password against the REST API; ask for it (hidden) up to 3 times if missing or refused."""
+    global AUTH
+    for attempt in range(4):
+        if AUTH[1]:
+            r = requests.get(f"{BASE}/rest/alarms/count", auth=AUTH, timeout=20)
+            if r.status_code == 200:
+                print("Login OK.")
+                return
+            if r.status_code != 401:
+                sys.exit(f"OpenNMS answered HTTP {r.status_code}. Is it still starting? Try again in a minute.")
+            print(f"OpenNMS refused that password ({len(AUTH[1])} characters).")
+        if attempt == 3:
+            sys.exit("Still refused after 3 tries. Log in at http://localhost:8980/opennms to check the password.")
+        AUTH = (AUTH[0], getpass.getpass("OpenNMS admin password (nothing shows as you type): "))
 
 def matching(uei_part, label):
     """Alarms whose JSON mentions both the event type and the node label, keyed by alarm id."""
@@ -112,9 +128,7 @@ def main():
     ap.add_argument("--gap", type=int, default=420, help="seconds between runs (default 7 min)")
     ap.add_argument("--debug", action="store_true", help="print the first matching alarm's JSON")
     args = ap.parse_args()
-    if not AUTH[1]:
-        sys.exit("Set ONMS_PASS first:  export ONMS_PASS='your-new-admin-password'")
-    alarms()  # fail early if OpenNMS is unreachable or the password is wrong
+    login()  # ask for the password if needed; fail early if OpenNMS is unreachable
     rows = []
     for n in range(1, args.runs + 1):
         rows.append(run_once(args.kind, n, args.debug))

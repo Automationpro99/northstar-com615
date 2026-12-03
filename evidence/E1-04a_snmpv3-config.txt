@@ -1,0 +1,3 @@
+PUT /rest/snmpConfig/10.99.0.22 -> HTTP 204
+Read back (passphrases masked):
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><snmp-info><authPassPhrase>********</authPassPhrase><authProtocol>SHA</authProtocol><maxRepetitions>2</maxRepetitions><maxRequestSize>65535</maxRequestSize><maxVarsPerPdu>10</maxVarsPerPdu><port>161</port><privPassPhrase>********</privPassPhrase><privProtocol>AES</privProtocol><retries>1</retries><securityLevel>3</securityLevel><securityName>nelmon</securityName><timeout>3000</timeout><version>v3</version></snmp-info>

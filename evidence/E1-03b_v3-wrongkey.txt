@@ -1,0 +1,2 @@
+Created directory: /var/lib/snmp/cert_indexes
+snmpwalk: Authentication failure (incorrect password, community or key)
