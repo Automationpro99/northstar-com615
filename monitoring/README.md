@@ -25,6 +25,12 @@ Timed outage tests (they prompt you when to screenshot):
 python e1_outage_test.py service --runs 3     # T1-T3, about 30 min
 python e1_outage_test.py node                 # T4
 ```
+60-second polling retest (E1-T7): adds poller package nel-customer-facing (HTTP on nel-web01 every 60 s, every other
+setting copied from example1), restarts Horizon, then repeats the timed service outages:
+```bash
+bash e1_fast_poll.sh            # undo: bash e1_fast_poll.sh --undo
+python -u e1_outage_test.py service --runs 3 | tee ../evidence/E1-14_fast-poll-runs.txt
+```
 Syslog (E1-09):
 ```bash
 docker exec nel-srv01 logger -n 10.99.0.10 -P 10514 -d -t nel-poc "MON-04 test: disk warning on nel-srv01"

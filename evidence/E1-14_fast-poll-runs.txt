@@ -1,0 +1,20 @@
+Login OK.
+
+Run 1: fault injected at 11:43:21 (nel-web01, waiting for nodeLostService)
+  ALARM at 11:44:23 -> detected in 62 s (alarm id 2)
+  Now screenshot the Alarms page (E1-05), click Acknowledge (E1-06), then press Enter to restore...   Restored at 11:44:53, waiting for the alarm to clear
+  CLEARED at 11:45:25 -> 32 s after restore. Screenshot it (E1-07).
+  Next run in 7 min (spreads the tests across the polling cycle)...
+
+Run 2: fault injected at 11:52:26 (nel-web01, waiting for nodeLostService)
+  ALARM at 11:53:23 -> detected in 57 s (alarm id 2)
+  Now screenshot the Alarms page (E1-05), click Acknowledge (E1-06), then press Enter to restore...   Restored at 11:54:16, waiting for the alarm to clear
+  CLEARED at 11:54:27 -> 11 s after restore. Screenshot it (E1-07).
+  Next run in 7 min (spreads the tests across the polling cycle)...
+
+Run 3: fault injected at 12:01:28 (nel-web01, waiting for nodeLostService)
+  ALARM at 12:02:29 -> detected in 61 s (alarm id 2)
+  Now screenshot the Alarms page (E1-05), click Acknowledge (E1-06), then press Enter to restore...   Restored at 12:02:35, waiting for the alarm to clear
+  CLEARED at 12:03:01 -> 25 s after restore. Screenshot it (E1-07).
+
+Detection times: [62, 57, 61] s, mean 60 s. Saved to evidence/E1-results.csv
