@@ -1,0 +1,32 @@
+--- 2026-12-03 09:06:56 E3-09 the same one-line change through RESTCONF, timed
+RESTCONF PATCH: HTTP 204
+
+real	0m0.903s
+user	0m0.131s
+sys	0m0.030s
+RESTCONF description: changed by RESTCONF
+--- 2026-12-03 09:06:58 restore with Ansible
+
+PLAY [AUT-02 apply the NEL standard config to IOS XE devices] ******************
+
+TASK [Standard description on the test loopback] *******************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+changed: [nel-rtr01]
+
+TASK [Standard address on the test loopback] ***********************************
+ok: [nel-rtr01]
+
+TASK [Login banner (NEL devices only)] *****************************************
+skipping: [nel-rtr01]
+
+TASK [Send syslog to the NMS (OpenNMS address in management VLAN 30; NEL devices only)] ***
+skipping: [nel-rtr01]
+
+PLAY RECAP *********************************************************************
+nel-rtr01                  : ok=2    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+real	0m23.671s
+user	0m4.882s
+sys	0m0.572s
+RESTCONF description: NEL standard - managed by Ansible

@@ -1,0 +1,14 @@
+--- 2026-12-03 09:13:45 E3-07b setup: create Loopback177 with the standard description
+RESTCONF PUT: HTTP 201
+RESTCONF description: NEL standard - managed by Ansible
+--- 2026-12-03 09:14:41 Round 1 NOT counted (35.9 s): RESTCONF shows 'changed by hand', expected 'changed by hand 1'. Repeating this round.
+--- 2026-12-03 09:15:24 Round 1: SSH login + 4 lines took 29.8 s
+RESTCONF description: changed by hand 1 (check OK)
+--- 2026-12-03 09:16:11 Round 2: SSH login + 4 lines took 45.1 s
+RESTCONF description: changed by hand 2 (check OK)
+--- 2026-12-03 09:17:01 Round 3: SSH login + 4 lines took 47.9 s
+RESTCONF description: changed by hand 3 (check OK)
+--- 2026-12-03 09:17:01 Rounds: 29.8 45.1 47.9 s; mean 40.9 s
+--- 2026-12-03 09:17:01 Cleanup: remove Loopback177 from the shared switch
+RESTCONF DELETE: HTTP 204
+RESTCONF GET: HTTP 404

@@ -1,0 +1,14 @@
+--- 2026-12-03 09:03:04 E3-03 backup (AUT-01)
+
+PLAY [AUT-01 back up running configs] ******************************************
+
+TASK [Save each running-config to backups/ with a timestamp] *******************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+changed: [nel-rtr01]
+
+PLAY RECAP *********************************************************************
+nel-rtr01                  : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+-rw-r--r--@ 1 student  staff  134618  3 Dec 09:03 backups/nel-rtr01_20261203-090304.cfg
+lines:     6533
+1fd9f334cf3e649afc4b601c17c758678915af0d8df0a1722f7f6f262df82cbe  backups/nel-rtr01_20261203-090304.cfg

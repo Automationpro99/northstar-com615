@@ -1,0 +1,13 @@
+--- 2026-12-03 09:09:52 E3-07b setup: create Loopback177 with the standard description
+RESTCONF PUT: HTTP 201
+RESTCONF description: NEL standard - managed by Ansible
+--- 2026-12-03 09:11:49 Round 1: SSH login + 4 lines took 1 s
+RESTCONF description: changed by hand
+--- 2026-12-03 09:11:52 Round 2: SSH login + 4 lines took 1 s
+RESTCONF description: changed by hand
+--- 2026-12-03 09:11:54 Round 3: SSH login + 4 lines took 1 s
+RESTCONF description: changed by hand
+--- 2026-12-03 09:11:55 Rounds: 1 1 1 s; mean 1.0 s
+--- 2026-12-03 09:11:55 Cleanup: remove Loopback177 from the shared switch
+RESTCONF DELETE: HTTP 204
+RESTCONF GET: HTTP 404

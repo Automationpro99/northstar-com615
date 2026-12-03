@@ -1,0 +1,19 @@
+--- 2026-12-03 09:07:23 E3-10 negative: wrong password
+
+PLAY [AUT-01 back up running configs] ******************************************
+
+TASK [Save each running-config to backups/ with a timestamp] *******************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[ERROR]: Task failed: Action failed: Failed to authenticate: Failed to authenticate: Authentication failed.
+Origin: /Users/student/com615/northstar-com615/ansible/playbooks/backup.yml:5:7
+
+3   gather_facts: false
+4   tasks:
+5     - name: Save each running-config to backups/ with a timestamp
+        ^ column 7
+
+fatal: [nel-rtr01]: FAILED! => {"changed": false, "msg": "Failed to authenticate: Failed to authenticate: Authentication failed."}
+
+PLAY RECAP *********************************************************************
+nel-rtr01                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

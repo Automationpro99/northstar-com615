@@ -1,0 +1,25 @@
+--- 2026-12-03 09:05-09:06 E3-07a manual CLI session in a second Terminal tab (timer in E3-07 stopped 09:06:31)
+Copied from the terminal. The local Mac prompt is replaced with [local prompt] for anonymous marking; nothing else changed.
+
+[local prompt] ansible % ssh 6david61@devnetsandboxiosxec9k.cisco.com
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+*** Enkel geautoriseerde toegang ***
+(6david61@devnetsandboxiosxec9k.cisco.com) Password:
+
+Unauthorized access is prohibited. All activities are logged and monitored.
+
+cat9k-lab7#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+cat9k-lab7(config)#
+cat9k-lab7(config)#interface Loopback177
+cat9k-lab7(config-if)#
+cat9k-lab7(config-if)#description changed by hand
+cat9k-lab7(config-if)#
+cat9k-lab7(config-if)#end
+cat9k-lab7#exit
+Connection to devnetsandboxiosxec9k.cisco.com closed by remote host.
+Connection to devnetsandboxiosxec9k.cisco.com closed.
+[local prompt] ansible %

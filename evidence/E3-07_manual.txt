@@ -1,0 +1,2 @@
+--- 2026-12-03 09:06:31 E3-07 manual CLI change (login + 4 lines) took 116 s
+RESTCONF description: changed by hand

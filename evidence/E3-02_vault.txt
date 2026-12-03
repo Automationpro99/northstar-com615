@@ -1,0 +1,4 @@
+--- 2026-12-03 09:03:03 E3-02 vault file (first line) and plaintext search
+$ANSIBLE_VAULT;1.1;AES256
+Lines in the vault file containing the plaintext password: 0
+Tracked/untracked files in the repo containing it: 0
