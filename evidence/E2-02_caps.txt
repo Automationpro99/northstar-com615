@@ -1,0 +1,52 @@
+--- 2026-12-03 08:45:09 E2-02 NETCONF capabilities + YANG model from the device
+Capabilities advertised: 336
+   urn:ietf:params:netconf:capability:writable-running:1.0
+   urn:ietf:params:netconf:capability:rollback-on-error:1.0
+   urn:ietf:params:netconf:capability:validate:1.0
+   urn:ietf:params:netconf:capability:validate:1.1
+   urn:ietf:params:netconf:capability:xpath:1.0
+   urn:ietf:params:netconf:capability:notification:1.0
+   urn:ietf:params:netconf:capability:interleave:1.0
+   urn:ietf:params:netconf:capability:with-defaults:1.0
+   urn:ietf:params:netconf:capability:with-operational-defaults:1.0
+   urn:ietf:params:netconf:capability:yang-library:1.0
+   urn:ietf:params:netconf:capability:yang-library:1.1
+Saved ietf-interfaces.yang from the device
+Saved ietf-yang-types.yang from the device
+
+pyang tree of ietf-interfaces (as implemented by this device):
+module: ietf-interfaces
+  +--rw interfaces
+  |  +--rw interface* [name]
+  |     +--rw name                        string
+  |     +--rw description?                string
+  |     +--rw type                        identityref
+  |     +--rw enabled?                    boolean
+  |     +--rw link-up-down-trap-enable?   enumeration {if-mib}?
+  +--ro interfaces-state
+     +--ro interface* [name]
+        +--ro name               string
+        +--ro type               identityref
+        +--ro admin-status       enumeration {if-mib}?
+        +--ro oper-status        enumeration
+        +--ro last-change?       yang:date-and-time
+        +--ro if-index           int32 {if-mib}?
+        +--ro phys-address?      yang:phys-address
+        +--ro higher-layer-if*   interface-state-ref
+        +--ro lower-layer-if*    interface-state-ref
+        +--ro speed?             yang:gauge64
+        +--ro statistics
+           +--ro discontinuity-time    yang:date-and-time
+           +--ro in-octets?            yang:counter64
+           +--ro in-unicast-pkts?      yang:counter64
+           +--ro in-broadcast-pkts?    yang:counter64
+           +--ro in-multicast-pkts?    yang:counter64
+           +--ro in-discards?          yang:counter32
+           +--ro in-errors?            yang:counter32
+           +--ro in-unknown-protos?    yang:counter32
+           +--ro out-octets?           yang:counter64
+           +--ro out-unicast-pkts?     yang:counter64
+           +--ro out-broadcast-pkts?   yang:counter64
+           +--ro out-multicast-pkts?   yang:counter64
+           +--ro out-discards?         yang:counter32
+           +--ro out-errors?           yang:counter32

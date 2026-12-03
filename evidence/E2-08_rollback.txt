@@ -1,0 +1,27 @@
+--- 2026-12-03 08:45:48 E2-08 rollback: DELETE then GET (expect 204 then 404)
+
+== DELETE (rollback): HTTP 204 No Content
+
+== GET after delete: HTTP 404 Not Found
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "invalid-value",
+        "error-message": "uri keypath not found"
+      }
+    ]
+  }
+}
+
+--- 2026-12-03 08:46:03 CLI after rollback
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+*** Enkel geautoriseerde toegang ***
+
+Unauthorized access is prohibited. All activities are logged and monitored.
+Connection to devnetsandboxiosxec9k.cisco.com closed by remote host.
+(no line above = Loopback177 is gone)

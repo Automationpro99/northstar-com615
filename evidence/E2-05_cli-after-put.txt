@@ -1,0 +1,18 @@
+--- 2026-12-03 08:45:32 E2-05 CLI after PUT
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+*** Enkel geautoriseerde toegang ***
+
+Unauthorized access is prohibited. All activities are logged and monitored.
+
+Building configuration...
+
+Current configuration : 117 bytes
+!
+interface Loopback177
+ description NEL CFG-02 test - created by RESTCONF
+ ip address 10.177.0.1 255.255.255.0
+end
+Connection to devnetsandboxiosxec9k.cisco.com closed by remote host.

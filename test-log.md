@@ -12,12 +12,12 @@ Fill Actual / Result / Figure as you go. Expected results come from the requirem
 | E1-N1 | 3 Dec 2026, 07:23 | SEC-01, MON-03 | snmpwalk wrong key; snmpwalk v2c | Authentication failure; timeout | Correct SNMPv3 user and keys returned the system group (E1-03a); wrong key: "Authentication failure" (E1-03b); v2c 'public': "Timeout: No Response" (E1-03c) | Pass | |
 | E1-N2 | 3 Dec 2026, 07:03 | SEC-01 | REST call with admin/admin after the password change | 401 | admin/admin 401; new password 200 (E1-02) | Pass | |
 | E1-F1 | 3 Dec 2026, 07:05-07:12 | MON-04 | Enable Syslogd by editing service-configuration.xml (vendor method), restart | Syslogd enabled after restart | Edit overwritten at container start: enabled="false" again (E1-12). Cause: image rebuilds the file from CORE_SERVICE_* variables. Fix: CORE_SERVICE_SYSLOGD_ENABLED in docker-compose.yml; UDP 10514 listening, Syslogd started 07:12:05 (E1-12) | Fail, then fixed | |
-| E2-T1 | | CFG-01 | NETCONF caps + get-schema; RESTCONF GET | Capabilities listed; 200 JSON | | | |
-| E2-T2 | | CFG-02 | PUT twice; CLI check | 201 then 204; CLI matches | | | 7 |
-| E2-T3 | | CFG-02 | NETCONF edit-config | Description changed; session listed | | | |
-| E2-N1 | | SEC-01, CFG-02 | wrong password; invalid IP; missing interface | 401; 400; 404; nothing changed | | | 8 |
-| E2-T4 | | CFG-02 | DELETE | 204, then 404; CLI shows loopback gone | | | |
-| E2-T5 | | CFG-03 | multi_read.py | Table for every device + run time | | | |
+| E2-T1 | 3 Dec 2026, 08:45:09-08:45:14 | CFG-01 | NETCONF caps + get-schema; RESTCONF GET | Capabilities listed; 200 JSON | 336 capabilities (writable-running, rollback-on-error, validate; no :candidate). ietf-interfaces and ietf-yang-types downloaded from the device and shown with pyang. RESTCONF GET 200 OK, JSON. Evidence: E2-01 (IOS XE 17.15.01), E2-02, E2-03 | Pass | |
+| E2-T2 | 3 Dec 2026, 08:45:24-08:45:32 | CFG-02 | PUT Loopback177 twice; CLI check | 201 then 204; CLI matches | 201 Created, then 204 No Content; GET returned the loopback; CLI showed description and 10.177.0.1/24. Evidence: E2-04, E2-05 | Pass | 7 |
+| E2-T3 | 3 Dec 2026, 08:45:35-08:45:39 | CFG-02 | NETCONF edit-config | Description changed | rpc-reply ok; get-config before/after shows the new description; CLI confirms it. Evidence: E2-06 | Pass | |
+| E2-N1 | 3 Dec 2026, 08:45:43-08:45:45 | SEC-01, CFG-02 | wrong password; invalid IP; missing interface | 401; 400; 404; nothing changed | 401 access-denied; 400 malformed-message naming the bad leaf; 404 uri keypath not found; CLI unchanged afterwards. Evidence: E2-07 | Pass | 8 |
+| E2-T4 | 3 Dec 2026, 08:45:48-08:46:03 | CFG-02 | DELETE | 204, then 404; CLI shows loopback gone | 204 No Content; GET 404; CLI has no Loopback177. Evidence: E2-08 | Pass | |
+| E2-T5 | 3 Dec 2026, 08:46:06 | CFG-03 | multi_read.py on the sandbox plus 192.0.2.10 (RFC 5737, unreachable) | Table for every device + run time | 531 interfaces read from cat9k-lab7; the unreachable address logged as UNREACHABLE without stopping the run; 532 rows in 24.5 s; CSV saved. One real device only, so scale is untested. Evidence: E2-09, E2-09_inventory.csv | Pass (one device) | |
 | E3-T1 | | AUT-01, OPS-01 | backup.yml | Timestamped .cfg per device, committed | | | |
 | E3-T2 | | AUT-02 | network_standard.yml x2 | Run 1 changed > 0; run 2 changed = 0 | | | 9 |
 | E3-T3 | | AUT-02 | linux_standard.yml x2 | Run 1 changed = 5; run 2 changed = 0 | | | |

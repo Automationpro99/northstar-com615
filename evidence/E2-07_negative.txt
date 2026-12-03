@@ -1,0 +1,61 @@
+--- 2026-12-03 08:45:43 E2-07 negative tests (expect 401, 400, 404)
+
+== GET with wrong password: HTTP 401 Unauthorized
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "protocol",
+        "error-tag": "access-denied"
+      }
+    ]
+  }
+}
+
+
+== PUT with invalid IP address: HTTP 400 Bad Request
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "malformed-message",
+        "error-path": "/ietf-interfaces:interfaces/interface[name='Loopback177']",
+        "error-message": "invalid value for: ip in /interfaces/interface/ip:ipv4/ip:address/ip:ip"
+      }
+    ]
+  }
+}
+
+
+== GET interface that does not exist: HTTP 404 Not Found
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "invalid-value",
+        "error-message": "uri keypath not found"
+      }
+    ]
+  }
+}
+
+--- 2026-12-03 08:45:45 CLI after negative tests (loopback unchanged)
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+*** Enkel geautoriseerde toegang ***
+
+Unauthorized access is prohibited. All activities are logged and monitored.
+
+Building configuration...
+
+Current configuration : 123 bytes
+!
+interface Loopback177
+ description NEL CFG-02 - description changed by NETCONF
+ ip address 10.177.0.1 255.255.255.0
+end
+Connection to devnetsandboxiosxec9k.cisco.com closed by remote host.

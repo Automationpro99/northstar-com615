@@ -1,0 +1,28 @@
+--- 2026-12-03 08:45:24 E2-04 RESTCONF PUT twice (expect 201 then 204)
+
+== PUT 1 (create): HTTP 201 Created
+
+== PUT 2 (identical body): HTTP 204 No Content
+
+== GET new loopback: HTTP 200 OK
+{
+  "ietf-interfaces:interface": [
+    {
+      "name": "Loopback177",
+      "description": "NEL CFG-02 test - created by RESTCONF",
+      "type": "iana-if-type:softwareLoopback",
+      "enabled": true,
+      "ietf-ip:ipv4": {
+        "address": [
+          {
+            "ip": "10.177.0.1",
+            "netmask": "255.255.255.0"
+          }
+        ]
+      },
+      "ietf-ip:ipv6": {
+      }
+    }
+  ]
+}
+
