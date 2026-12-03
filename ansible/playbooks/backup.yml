@@ -1,0 +1,10 @@
+- name: AUT-01 back up running configs
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Save each running-config to backups/ with a timestamp
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}_{{ lookup('pipe', 'date +%Y%m%d-%H%M%S') }}.cfg"

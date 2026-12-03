@@ -1,0 +1,22 @@
+- name: AUT-02 apply the NEL standard config to IOS XE devices
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Login banner
+      cisco.ios.ios_banner:
+        banner: login
+        text: "Authorised Northstar Engineering staff only. Activity is logged."
+        state: present
+    - name: Standard description on the test loopback
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "Loopback{{ lookup('env', 'LOOP_ID') | default('77', true) }}"
+            description: "NEL standard - managed by Ansible"
+            enabled: true
+        state: merged
+    - name: Send syslog to the NMS (OpenNMS address in management VLAN 30)
+      cisco.ios.ios_logging_global:
+        config:
+          hosts:
+            - hostname: 172.16.30.10
+        state: merged

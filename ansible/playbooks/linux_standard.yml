@@ -1,0 +1,30 @@
+- name: AUT-02 apply the NEL standard config to Linux servers
+  hosts: linux
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Baseline packages
+      ansible.builtin.apt:
+        name: [chrony, snmpd, rsyslog]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: NEL admin group
+      ansible.builtin.group:
+        name: neladmins
+        state: present
+    - name: Message of the day
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: "Northstar Engineering - authorised use only. Managed by Ansible.\n"
+        mode: "0644"
+    - name: Forward logs to the NMS
+      ansible.builtin.copy:
+        dest: /etc/rsyslog.d/90-nel-forward.conf
+        content: "*.* @172.16.30.10:10514\n"
+        mode: "0644"
+    - name: No root login over SSH
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: PermitRootLogin no

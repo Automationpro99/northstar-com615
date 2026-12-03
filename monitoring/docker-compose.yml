@@ -1,0 +1,75 @@
+name: nel-monitoring
+
+networks:
+  nelnet:
+    ipam:
+      config:
+        - subnet: 10.99.0.0/24
+
+volumes:
+  data-postgres: {}
+  data-opennms: {}
+  data-config: {}
+
+services:
+  database:
+    image: postgres:15
+    container_name: database
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_PASS}
+    volumes:
+      - data-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 30s
+      retries: 3
+    networks:
+      nelnet:
+        ipv4_address: 10.99.0.5
+
+  horizon:
+    image: opennms/horizon:35.0.4
+    container_name: horizon
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      TZ: Europe/London
+      POSTGRES_HOST: database
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_PASS}
+      OPENNMS_DBNAME: opennms
+      OPENNMS_DBUSER: opennms
+      OPENNMS_DBPASS: ${ONMS_DB_PASS}
+    volumes:
+      - data-opennms:/opennms-data
+      - data-config:/opt/opennms/etc
+    command: ["-s"]
+    ports:
+      - "8980:8980/tcp"
+    networks:
+      nelnet:
+        ipv4_address: 10.99.0.10
+
+  nel-web01:
+    image: python:3.12-slim
+    container_name: nel-web01
+    command: ["sh", "-c", "mkdir -p /srv; echo 'NEL intranet PoC' > /srv/index.html; python3 -m http.server 80 --directory /srv & echo $$! > /tmp/web.pid; sleep infinity"]
+    networks:
+      nelnet:
+        ipv4_address: 10.99.0.21
+
+  nel-srv01:
+    build:
+      context: ./snmp-agent
+      args:
+        SNMP_AUTH: ${SNMP_AUTH}
+        SNMP_PRIV: ${SNMP_PRIV}
+    image: nel-snmp-agent
+    container_name: nel-srv01
+    networks:
+      nelnet:
+        ipv4_address: 10.99.0.22

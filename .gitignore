@@ -1,0 +1,7 @@
+.env
+*.retry
+__pycache__/
+.vault_pass
+*.yang
+inventory.csv
+ansible/linux-target/*.pub
